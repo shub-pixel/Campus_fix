@@ -1,0 +1,144 @@
+@baseUrl = http://localhost:5000/api
+@studentToken = replace_with_student_jwt
+@staffToken = replace_with_staff_jwt
+@adminToken = replace_with_admin_jwt
+@complaintId = replace_with_complaint_id
+@staffId = replace_with_staff_id
+@notificationId = replace_with_notification_id
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Register Student
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Aarav Sharma",
+  "email": "aarav@campus.edu",
+  "password": "Password123",
+  "department": "Computer Science"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "aarav@campus.edu",
+  "password": "Password123"
+}
+
+### Current User Profile
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{studentToken}}
+
+### Create Complaint (without photo via multipart)
+POST {{baseUrl}}/complaints
+Authorization: Bearer {{studentToken}}
+Content-Type: multipart/form-data; boundary=----CampusFixBoundary
+
+------CampusFixBoundary
+Content-Disposition: form-data; name="title"
+
+Wi-Fi router offline in CS Lab
+------CampusFixBoundary
+Content-Disposition: form-data; name="description"
+
+CampusNet-5G drops every few minutes during lab practicals.
+------CampusFixBoundary
+Content-Disposition: form-data; name="category"
+
+Wi-Fi/Network
+------CampusFixBoundary
+Content-Disposition: form-data; name="location"
+
+Block B, Room 204
+------CampusFixBoundary
+Content-Disposition: form-data; name="priority"
+
+High
+------CampusFixBoundary--
+
+### Get My Complaints (Student)
+GET {{baseUrl}}/complaints/mine?page=1&limit=10
+Authorization: Bearer {{studentToken}}
+
+### Get Complaint by ID (Owner or Staff/Admin)
+GET {{baseUrl}}/complaints/{{complaintId}}
+Authorization: Bearer {{studentToken}}
+
+### Submit Feedback (Owner only, after Resolved)
+POST {{baseUrl}}/complaints/{{complaintId}}/feedback
+Authorization: Bearer {{studentToken}}
+Content-Type: application/json
+
+{
+  "rating": 5,
+  "comment": "Fixed quickly, signal is strong now."
+}
+
+### List All Complaints (Staff/Admin)
+GET {{baseUrl}}/complaints?status=Pending&priority=High&sort=newest&page=1&limit=10
+Authorization: Bearer {{adminToken}}
+
+### Assign Complaint to Staff (Admin only)
+PATCH {{baseUrl}}/complaints/{{complaintId}}/assign
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "staffId": "{{staffId}}"
+}
+
+### Update Complaint Status -> In Progress (Assigned Staff or Admin)
+PATCH {{baseUrl}}/complaints/{{complaintId}}/status
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{
+  "status": "In Progress",
+  "resolutionNotes": "Inspecting switch port and AP firmware"
+}
+
+### Update Complaint Status -> Resolved (Assigned Staff or Admin)
+PATCH {{baseUrl}}/complaints/{{complaintId}}/status
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{
+  "status": "Resolved",
+  "resolutionNotes": "Replaced faulty PoE injector and verified connectivity."
+}
+
+### Admin Stats
+GET {{baseUrl}}/admin/stats
+Authorization: Bearer {{adminToken}}
+
+### List Staff Users (Admin)
+GET {{baseUrl}}/admin/staff
+Authorization: Bearer {{adminToken}}
+
+### Create Staff Account (Admin)
+POST {{baseUrl}}/admin/users
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Priya Nair",
+  "email": "priya.staff@campus.edu",
+  "password": "StaffPass123",
+  "department": "Electrical Maintenance"
+}
+
+### List My Notifications
+GET {{baseUrl}}/notifications
+Authorization: Bearer {{studentToken}}
+
+### Mark Single Notification Read
+PATCH {{baseUrl}}/notifications/{{notificationId}}/read
+Authorization: Bearer {{studentToken}}
+
+### Mark All Notifications Read
+PATCH {{baseUrl}}/notifications/read-all
+Authorization: Bearer {{studentToken}}
