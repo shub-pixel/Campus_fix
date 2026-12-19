@@ -214,7 +214,7 @@ export default function AdminDashboard() {
                   key={c._id}
                   className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
-                  <div className="min-w-0 cursor-pointer" onClick={() => setSelected(c)}>
+                  <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-1">
                       <span className="text-xs font-medium text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">
                         {c.category}
@@ -222,7 +222,13 @@ export default function AdminDashboard() {
                       <PriorityBadge priority={c.priority || "Medium"} />
                       <StatusBadge status={c.status} />
                     </div>
-                    <h2 className="font-semibold text-slate-900 hover:text-indigo-600 transition">{c.title}</h2>
+                    <button
+                      type="button"
+                      onClick={() => setSelected(c)}
+                      className="text-left font-semibold text-slate-900 hover:text-indigo-600 focus:outline-none focus:underline transition cursor-pointer"
+                    >
+                      {c.title}
+                    </button>
                     <p className="text-sm text-slate-500 mt-0.5">
                       {c.location}
                       {reporter ? ` · Reported by ${reporter}` : ""}

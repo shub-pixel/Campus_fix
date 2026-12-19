@@ -405,4 +405,65 @@ describe("CampusFix Security & API Tests", () => {
       .send({ email: "a@b.com", password: "x".repeat(12000) });
     expect(bigRes.status).toBe(413);
   });
+
+  test("10. Duplicate email returns 409, >5MB file rejected with 400, and notifications mark-read works", async () => {
+    const student = await registerStudent("dup@campus.edu", "Dup Student");
+    const admin = await createSeededUser({ email: "admin3@campus.edu", role: "admin" });
+
+    // Duplicate registration rejected with 409
+    const dupRes = await request(app).post("/api/auth/register").send({
+      name: "Dup Two",
+      email: "dup@campus.edu",
+      password: PASSWORD,
+      department: "ECE",
+    });
+    expect(dupRes.status).toBe(409);
+
+    // Oversized file (>5 MB) rejected by Multer
+    const bigFile = Buffer.alloc(5 * 1024 * 1024 + 100, 0x89);
+    const bigUploadRes = await request(app)
+      .post("/api/complaints")
+      .set("Authorization", `Bearer ${student.token}`)
+      .field("title", "Oversized photo test")
+      .field("description", "Verifying server-side 5MB file size limit.")
+      .field("category", "Other")
+      .field("location", "Block D")
+      .attach("photo", bigFile, { filename: "big.png", contentType: "image/png" });
+    expect(bigUploadRes.status).toBe(400);
+
+    // Create complaint, transition to In Progress, verify notification mark-read
+    const cRes = await request(app)
+      .post("/api/complaints")
+      .set("Authorization", `Bearer ${student.token}`)
+      .send({
+        title: "Water tap issue",
+        description: "Tap handle loose in hostel ground floor.",
+        category: "Plumbing",
+        location: "Hostel 3",
+      });
+    const cid = cRes.body.complaint._id;
+
+    await request(app)
+      .patch(`/api/complaints/${cid}/status`)
+      .set("Authorization", `Bearer ${admin.token}`)
+      .send({ status: "In Progress", resolutionNotes: "Assigned plumber" });
+
+    const notifsRes = await request(app)
+      .get("/api/notifications")
+      .set("Authorization", `Bearer ${student.token}`);
+    expect(notifsRes.status).toBe(200);
+    expect(notifsRes.body.notifications).toHaveLength(1);
+    const nid = notifsRes.body.notifications[0]._id;
+
+    const readRes = await request(app)
+      .patch(`/api/notifications/${nid}/read`)
+      .set("Authorization", `Bearer ${student.token}`);
+    expect(readRes.status).toBe(200);
+    expect(readRes.body.notification.isRead).toBe(true);
+
+    const readAllRes = await request(app)
+      .patch("/api/notifications/read-all")
+      .set("Authorization", `Bearer ${student.token}`);
+    expect(readAllRes.status).toBe(200);
+  });
 });

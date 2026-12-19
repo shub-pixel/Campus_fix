@@ -97,7 +97,11 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setShowNotifs((v) => !v)}
-                className="relative px-2.5 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") setShowNotifs(false);
+                }}
+                aria-expanded={showNotifs}
+                className="relative px-2.5 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition cursor-pointer"
                 aria-label="Notifications"
               >
                 🔔
