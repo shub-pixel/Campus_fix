@@ -70,8 +70,9 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">College Email</label>
+              <label htmlFor="login-email" className="block text-sm font-medium text-slate-700 mb-1">College Email</label>
               <input
+                id="login-email"
                 type="email"
                 required
                 placeholder="you@college.edu"
@@ -82,8 +83,9 @@ export default function Login() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+              <label htmlFor="login-password" className="block text-sm font-medium text-slate-700 mb-1">Password</label>
               <input
+                id="login-password"
                 type="password"
                 required
                 minLength={8}

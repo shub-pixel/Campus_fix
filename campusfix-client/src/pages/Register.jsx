@@ -49,8 +49,9 @@ export default function Register() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+            <label htmlFor="reg-name" className="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
             <input
+              id="reg-name"
               required
               minLength={2}
               placeholder="e.g. Aarav Sharma"
@@ -61,8 +62,9 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">College Email</label>
+            <label htmlFor="reg-email" className="block text-sm font-medium text-slate-700 mb-1">College Email</label>
             <input
+              id="reg-email"
               type="email"
               required
               placeholder="you@college.edu"
@@ -73,8 +75,9 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Department</label>
+            <label htmlFor="reg-dept" className="block text-sm font-medium text-slate-700 mb-1">Department</label>
             <input
+              id="reg-dept"
               required
               minLength={2}
               placeholder="e.g. Computer Science"
@@ -85,8 +88,9 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+            <label htmlFor="reg-password" className="block text-sm font-medium text-slate-700 mb-1">Password</label>
             <input
+              id="reg-password"
               type="password"
               required
               minLength={8}

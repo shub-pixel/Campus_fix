@@ -70,6 +70,9 @@ export default function ComplaintModal({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={complaint.title}
       className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
       onClick={onClose}
     >
@@ -158,6 +161,7 @@ export default function ComplaintModal({
               <img
                 src={photoSrc}
                 alt={complaint.title}
+                loading="lazy"
                 className="w-full max-h-72 object-cover rounded-xl border border-slate-200"
               />
             </div>

@@ -103,8 +103,9 @@ export default function NewComplaint() {
           )}
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Issue Title</label>
+            <label htmlFor="cmp-title" className="block text-sm font-medium text-slate-700 mb-1">Issue Title</label>
             <input
+              id="cmp-title"
               required
               minLength={3}
               placeholder="e.g. Wi-Fi not working in CS Lab"
@@ -116,8 +117,9 @@ export default function NewComplaint() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Category</label>
+              <label htmlFor="cmp-category" className="block text-sm font-medium text-slate-700 mb-1">Category</label>
               <select
+                id="cmp-category"
                 className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 value={form.category}
                 onChange={set("category")}
@@ -131,8 +133,9 @@ export default function NewComplaint() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Location</label>
+              <label htmlFor="cmp-location" className="block text-sm font-medium text-slate-700 mb-1">Location</label>
               <input
+                id="cmp-location"
                 required
                 minLength={2}
                 placeholder="e.g. Block B, Room 204"
@@ -167,8 +170,9 @@ export default function NewComplaint() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
+            <label htmlFor="cmp-description" className="block text-sm font-medium text-slate-700 mb-1">Description</label>
             <textarea
+              id="cmp-description"
               required
               minLength={10}
               rows={4}

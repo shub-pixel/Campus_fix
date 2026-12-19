@@ -184,14 +184,23 @@ export default function StudentDashboard() {
               return (
                 <article
                   key={c._id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelected(c)}
-                  className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-indigo-300 hover:shadow-sm transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelected(c);
+                    }
+                  }}
+                  className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-indigo-300 hover:shadow-sm transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 >
                   <div className="flex items-start gap-4 min-w-0">
                     {photoSrc && (
                       <img
                         src={photoSrc}
-                        alt=""
+                        alt={`Attachment for ${c.title}`}
+                        loading="lazy"
                         className="h-14 w-14 rounded-xl object-cover border border-slate-200 shrink-0"
                       />
                     )}
